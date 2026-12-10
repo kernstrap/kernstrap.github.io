@@ -6,6 +6,9 @@
 <title>Kern · your strap, on your phone</title>
 <meta name="description" content="Kern is a free iPhone app for 4.0 and 5.0 or MG straps. Sleep, charge, strain and training worked out on your phone. No account, no subscription, nothing uploaded unless you choose.">
 <meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://kernstrap.github.io/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,8 +40,7 @@ p { margin: 0; }
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(11,12,16,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #1a1d23; }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-.logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; }
-.logo i::after { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 3px solid var(--ground); }
+.logo img { width: 28px; height: 28px; display: block; }
 .nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; color: var(--body); }
 .nav-links a:not(.btn):hover { color: var(--ink); }
 
@@ -212,7 +214,7 @@ footer .small { margin-top: 10px; max-width: 46em; }
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top"><i aria-hidden="true"></i>Kern</a>
+    <a class="logo" href="#top"><img src="mark.svg" alt="" width="28" height="28">Kern</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#features">Features</a>
       <a href="#get">Get it</a>
@@ -392,7 +394,7 @@ footer .small { margin-top: 10px; max-width: 46em; }
 <footer>
   <div class="wrap">
     <div>
-      <a class="logo" href="#top"><i aria-hidden="true"></i>Kern</a>
+      <a class="logo" href="#top"><img src="mark.svg" alt="" width="28" height="28">Kern</a>
       <p class="small">Built on the open-source NOOP project. Independent, not affiliated with any strap maker, and not a medical device. Screenshots on this page use demo data.</p>
     </div>
     <nav aria-label="Footer">
