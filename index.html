@@ -2,116 +2,418 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kern · Privacy</title>
-<meta name="description" content="What Kern keeps on your iPhone, and the few things that leave it only when you choose.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kern · your strap, on your phone</title>
+<meta name="description" content="Kern is a free iPhone app for 4.0 and 5.0 or MG straps. Sleep, charge, strain and training worked out on your phone. No account, no subscription, nothing uploaded unless you choose.">
+<meta name="theme-color" content="#0b0c10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0e0f12; --surface:#17191e; --text:#eef0f3; --body:#c3c7cf; --dim:#8a909b; --line:#262a31; --accent:#7aa7ff; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--body); font:16px/1.6 Geist, -apple-system, system-ui, sans-serif; }
-  main { max-width:680px; margin:0 auto; padding:48px 16px 80px; }
-  h1 { color:var(--text); font-weight:600; font-size:34px; line-height:1.15; margin:0 0 6px; }
-  h2 { color:var(--text); font-weight:600; font-size:20px; margin:40px 0 10px; }
-  h3 { color:var(--text); font-weight:500; font-size:16px; margin:0 0 4px; }
-  .sub { color:var(--dim); margin:0 0 28px; }
-  .lead { font-size:18px; color:var(--text); }
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin:12px 0; }
-  .card p { margin:4px 0 0; }
-  ul { padding-left:20px; margin:8px 0; }
-  li { margin:3px 0; }
-  a { color:var(--accent); }
-  .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--dim); text-transform:uppercase; margin-bottom:6px; }
-  footer { margin-top:48px; color:var(--dim); font-size:14px; border-top:1px solid var(--line); padding-top:16px; }
+:root {
+  --ground: #0b0c10; --surface: #16191f; --lifted: #1d2129; --track: #23272e;
+  --ink: #f3f4f6; --body: #c3c7ce; --dim: #8d929b; --faint: #5b6068;
+  --accent: #7aa7ff; --sleep: #8c88ff; --charge: #34d399; --effort: #ff9d3c; --heart: #ff5a78; --vitals: #5ccfff;
+  --wrap: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 Geist, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.05; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+.btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, background-color .2s ease, border-color .2s ease; font-family: inherit; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); color: #0b0c10; }
+.btn-primary:hover { background: #93b8ff; }
+.btn-ghost { border-color: #3a404b; color: var(--ink); background: transparent; }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(11,12,16,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #1a1d23; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+.logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; }
+.logo i::after { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 3px solid var(--ground); }
+.nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; color: var(--body); }
+.nav-links a:not(.btn):hover { color: var(--ink); }
+
+.hero { position: relative; padding: 72px 0 0; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 760px; background: radial-gradient(50% 50% at 72% 40%, rgba(122,167,255,.16), transparent 70%), radial-gradient(40% 40% at 20% 10%, rgba(140,136,255,.10), transparent 70%); pointer-events: none; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(44px, 6.2vw, 76px); font-weight: 800; }
+.hero h1 span { color: var(--accent); }
+.hero .lede { margin-top: 22px; max-width: 34em; font-size: 19px; color: var(--body); }
+.hero .ctas { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+.ticks { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; font-weight: 600; color: var(--body); padding: 0; list-style: none; }
+.ticks li::before { content: "•"; color: var(--accent); margin-right: 8px; }
+
+.big-rings { position: relative; height: 400px; }
+.big-ring { position: absolute; width: 190px; text-align: center; }
+.big-ring svg { width: 190px; height: 190px; transform: rotate(-90deg); overflow: visible; }
+.big-ring .v { position: absolute; top: 0; left: 0; width: 190px; height: 190px; display: grid; place-items: center; font-size: 54px; font-weight: 700; letter-spacing: -0.03em; }
+.big-ring .l { margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--dim); }
+.big-ring circle.val { stroke-dasharray: 534; stroke-dashoffset: 534; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1); }
+.big-ring.r1 { left: 4%; top: 0; } .big-ring.r2 { right: 4%; top: 20px; } .big-ring.r3 { left: 32%; top: 190px; }
+.glow { filter: drop-shadow(0 0 14px var(--c)); }
+
+.phones { position: relative; margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-bottom: 8px; }
+.phone { background: #000; border-radius: 38px; padding: 10px; border: 1px solid #2a2e36; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+.phone.single { width: 100%; max-width: 320px; }
+.screen { background: var(--ground); border-radius: 30px; overflow: hidden; height: 560px; padding: 14px 14px 0; position: relative; font-size: 12px; }
+.sb { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; padding: 2px 8px 10px; }
+.s-title { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 12px; }
+.s-title b { font-size: 22px; letter-spacing: -0.02em; }
+.s-title span { color: var(--dim); font-size: 12px; }
+.tile { background: var(--surface); border-radius: 18px; padding: 12px; margin-bottom: 10px; }
+.tile h4 { margin: 0; font-size: 12px; font-weight: 600; color: var(--dim); display: flex; justify-content: space-between; }
+.tile .big { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+.tile .big small { font-size: 12px; color: var(--dim); font-weight: 500; margin-left: 3px; }
+.tile .sub { color: var(--dim); font-size: 11px; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; text-align: center; }
+.mini-ring { position: relative; width: 100%; max-width: 74px; margin: 0 auto; aspect-ratio: 1; }
+.mini-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.mini-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 19px; }
+.trio p { margin-top: 4px; font-size: 10px; font-weight: 600; letter-spacing: .08em; color: var(--dim); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two .tile { margin-bottom: 0; }
+.spark { display: block; width: 100%; height: 26px; margin-top: 6px; }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 54px; margin-top: 8px; }
+.bars i { flex: 1; border-radius: 3px; min-height: 4px; }
+.tabbar { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 52px; background: var(--surface); border-radius: 26px; display: flex; justify-content: space-around; align-items: center; color: var(--faint); font-size: 9px; font-weight: 600; }
+.tabbar span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.tabbar span::before { content: ""; width: 16px; height: 16px; border-radius: 5px; background: currentColor; opacity: .8; }
+.tabbar .on { color: var(--accent); }
+.row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #22262d; font-size: 12px; }
+.row:last-child { border-bottom: 0; }
+.row span { color: var(--dim); }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #13372c; color: var(--charge); }
+
+section { scroll-margin-top: 70px; }
+.band { margin-top: 110px; }
+.panel { border-radius: 32px; padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; position: relative; overflow: hidden; background: var(--surface); }
+.panel + .panel { margin-top: 28px; }
+.panel.flip .p-text { order: 2; }
+.panel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at var(--gx, 85%) 20%, var(--tint), transparent 70%); pointer-events: none; }
+.panel > * { position: relative; }
+.p-text h2 { font-size: clamp(32px, 4vw, 46px); font-weight: 700; }
+.p-text .intro { margin-top: 18px; color: var(--body); font-size: 18px; }
+.p-text .intro b { color: var(--k); font-weight: 600; }
+.checks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+.checks li { position: relative; padding-left: 30px; color: var(--body); font-size: 16px; }
+.checks li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2.5px solid var(--k); border-bottom: 2.5px solid var(--k); transform: rotate(-45deg); }
+.checks b { color: var(--ink); font-weight: 600; }
+.checks a { color: var(--k); }
+.p-fig { display: flex; justify-content: center; }
+.card { width: 100%; max-width: 400px; background: var(--ground); border-radius: 26px; padding: 22px; border: 1px solid #242831; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+.card .made-up { margin-top: 14px; text-align: center; font-size: 12px; color: var(--faint); }
+.card h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.card .muted { color: var(--dim); font-size: 13px; font-weight: 500; }
+
+
+.meter { height: 10px; border-radius: 99px; background: var(--track); position: relative; margin: 10px 0 4px; }
+.meter i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; }
+.list-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #1f232a; font-size: 14px; }
+.list-row:last-child { border-bottom: 0; }
+.list-row span { color: var(--dim); }
+.badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-left: 4px; }
+
+.msg { padding: 10px 14px; border-radius: 18px; font-size: 14px; max-width: 86%; margin-top: 10px; }
+.msg.me { margin-left: auto; background: var(--accent); color: #0b0c10; border-bottom-right-radius: 6px; }
+.msg.ai { background: var(--surface); color: var(--body); border-bottom-left-radius: 6px; }
+
+.sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+.sec-head h2 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 700; }
+.sec-head p { margin-top: 14px; color: var(--body); font-size: 18px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feat { background: var(--surface); border-radius: 22px; padding: 24px; transition: transform .2s ease, background-color .2s ease; }
+.feat:hover { transform: translateY(-3px); background: var(--lifted); }
+.feat .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 14px; }
+.feat .dot::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+.feat h3 { font-size: 18px; letter-spacing: -0.01em; }
+.feat p { margin-top: 6px; color: var(--dim); font-size: 15px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+.step { background: var(--surface); border-radius: 22px; padding: 24px; counter-increment: s; }
+.step::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #0b0c10; font-weight: 700; margin-bottom: 14px; }
+.step h3 { font-size: 18px; }
+.step p { margin-top: 6px; color: var(--dim); font-size: 15px; }
+
+.faq { max-width: 800px; margin: 0 auto; }
+.faq details { background: var(--surface); border-radius: 18px; padding: 0 22px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--dim); font-size: 22px; line-height: 1; transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 20px; color: var(--body); }
+.faq a { color: var(--accent); }
+
+.cta { margin-top: 110px; border-radius: 32px; padding: 64px; text-align: center; background: var(--surface); position: relative; overflow: hidden; }
+.cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 80% at 50% 0%, rgba(122,167,255,.22), transparent 70%); }
+.cta > * { position: relative; }
+.cta h2 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 700; }
+.cta p { margin: 14px auto 0; max-width: 34em; color: var(--body); font-size: 18px; }
+.join { margin: 28px auto 0; max-width: 520px; display: grid; gap: 10px; }
+.join-row { display: flex; gap: 10px; }
+.join input { flex: 1; min-width: 0; min-height: 52px; border-radius: 999px; border: 2px solid var(--track); background: var(--ground); color: var(--ink); padding: 0 20px; font: 500 16px Geist, system-ui; }
+.join input:focus { outline: none; border-color: var(--accent); }
+.join .fine { font-size: 13px; color: var(--dim); }
+footer { margin-top: 90px; border-top: 1px solid #1a1d23; padding: 40px 0 48px; color: var(--dim); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a:hover { color: var(--ink); }
+footer .small { margin-top: 10px; max-width: 46em; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .big-ring circle.val { transition: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 960px) {
+  .hero-grid, .panel { grid-template-columns: 1fr; }
+  .panel { padding: 36px 22px; gap: 32px; border-radius: 26px; }
+  .panel.flip .p-text { order: 0; }
+  .big-rings { height: 300px; max-width: 420px; margin: 0 auto; width: 100%; }
+  .big-ring, .big-ring svg, .big-ring .v { width: 140px; }
+  .big-ring svg, .big-ring .v { height: 140px; }
+  .big-ring .v { font-size: 40px; }
+  .big-ring.r3 { left: calc(50% - 70px); top: 150px; }
+  .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 48px -20px 0; padding: 0 20px 12px; gap: 14px; scrollbar-width: none; }
+  .phones::-webkit-scrollbar { display: none; }
+  .phone { flex: 0 0 250px; scroll-snap-align: center; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .cta { padding: 44px 22px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .nav-links a:not(.btn) { display: none; }
+  .hero { padding-top: 40px; }
+  .hero .lede { font-size: 17px; }
+  .hero .ctas .btn { flex: 1; justify-content: center; }
+  .grid, .steps { grid-template-columns: 1fr; }
+  .band { margin-top: 72px; }
+  .join-row { flex-direction: column; }
+  .join-row .btn { justify-content: center; }
+  .big-rings { height: auto; display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .big-ring, .big-ring.r1, .big-ring.r2, .big-ring.r3 { position: relative; left: auto; right: auto; top: auto; width: 31%; }
+  .big-ring svg, .big-ring .v { width: 100%; height: auto; aspect-ratio: 1; }
+  .big-ring .v { font-size: 30px; }
+  .big-ring .l { font-size: 11px; }
+}
 </style>
 </head>
-<body>
-<main>
-  <h1>Kern privacy</h1>
-  <p class="sub">Last updated: December 2026</p>
+<body class="no-js">
 
-  <p class="lead">Kern keeps your data on your iPhone. There is no account, no advertising, no tracking and no
-  analytics. A few things can leave your phone, and each one only when you choose it.</p>
-
-  <p>Kern is a free app for wearable straps, built on the open-source NOOP project. It is made by an independent
-  developer and is not affiliated with WHOOP or any strap maker. Kern is not a medical device.</p>
-
-  <h2>What stays on your iPhone</h2>
-  <p>Everything Kern reads from your strap (heart rate, beat-to-beat timing, movement, temperature, steps, battery),
-  everything it works out from that (sleep, recovery, strain, stress), your journal, workouts, photos, goals and
-  settings. Kern stores them in its own database on your phone. Apple Health data Kern reads or writes stays
-  between Kern and Apple Health on your phone.</p>
-  <p>Your phone's own backups (iCloud or a computer) can include Kern's database, under Apple's terms. Kern's own
-  backup files go only to a folder you pick.</p>
-
-  <h2>What can leave your iPhone, and only if you choose</h2>
-
-  <div class="card">
-    <span class="tag">Sent to Kern's developer</span>
-    <h3>Send a report</h3>
-    <p>When you send a report from Settings › Help, it carries your note and, depending on the switches you leave on:
-    the app, iPhone and strap model; the strap log for the period you pick (connection and sync lines, with heart
-    figures removed); freezes and crashes iOS recorded about Kern; last night's sleep times and stages; and an email
-    address if you give one. You see all of it before it is sent. Without an email the report is anonymous.</p>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Kern</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#get">Get it</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy/">Privacy</a>
+      <a class="btn btn-primary btn-sm" href="#join">Join the beta</a>
+    </nav>
   </div>
+</header>
 
-  <div class="card">
-    <span class="tag">Sent to Kern's developer</span>
-    <h3>Share sleep answers</h3>
-    <p>Off unless you switch it on and agree on the screen that explains it. For each morning you answer, Kern sends
-    the times it guessed and the times you gave, heart rate and movement once a minute for an hour either side of
-    the night, the stages it worked out, when the phone was unlocked in the night, and any tags. Each night is
-    sent under a random number, not your name. It is used only to make Kern's sleep times better for everyone.
-    "Delete what I sent" removes all of it.</p>
-  </div>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>Your strap.<br>Your numbers.<br><span>On your phone.</span></h1>
+          <p class="lede">Kern reads your 4.0, 5.0 or MG strap over Bluetooth and works everything out on your iPhone: how well you slept, how charged you are, how hard the day was and how your training is going.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="#join">Join the beta</a>
+            <a class="btn btn-ghost" href="#features">See what it does</a>
+          </div>
+          <ul class="ticks"><li>Free</li><li>No account</li><li>No subscription</li><li>Nothing uploaded</li></ul>
+        </div>
+        <div class="big-rings" aria-label="Sample scores: Charge 78, Strain 9.4, Sleep 85">
+          <div class="big-ring r1"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="85" fill="none" stroke="#1d2129" stroke-width="12"/><circle class="val glow" style="--c:#34d399" data-p=".78" cx="95" cy="95" r="85" fill="none" stroke="#34d399" stroke-width="12" stroke-linecap="round"/></svg><div class="v num">78</div><div class="l">CHARGE</div></div>
+          <div class="big-ring r2"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="85" fill="none" stroke="#1d2129" stroke-width="12"/><circle class="val glow" style="--c:#ff9d3c" data-p=".45" cx="95" cy="95" r="85" fill="none" stroke="#ff9d3c" stroke-width="12" stroke-linecap="round"/></svg><div class="v num">9.4</div><div class="l">STRAIN</div></div>
+          <div class="big-ring r3"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="85" fill="none" stroke="#1d2129" stroke-width="12"/><circle class="val glow" style="--c:#8c88ff" data-p=".85" cx="95" cy="95" r="85" fill="none" stroke="#8c88ff" stroke-width="12" stroke-linecap="round"/></svg><div class="v num">85</div><div class="l">SLEEP</div></div>
+        </div>
+      </div>
 
-  <div class="card">
-    <span class="tag">Sent to Kern's developer</span>
-    <h3>Share a strength workout</h3>
-    <p>Only when you press share on a workout: the strap's wrist motion during it and the sets you ticked, under a
-    random number, to teach Kern to count repetitions. You can delete what you sent.</p>
-  </div>
+      <div class="phones" aria-label="Kern screens with demo data">
+        <div class="phone reveal"><img src="shots/home.jpg" alt="Kern Home: Strain, Charge and Sleep rings, the week, and today's advice" width="660" height="1434"></div>
+        <div class="phone reveal" style="transition-delay:.08s"><img src="shots/sleep.jpg" alt="Kern Sleep: last night's score, when you fell asleep and woke" width="660" height="1434"></div>
+        <div class="phone reveal" style="transition-delay:.16s"><img src="shots/strain.jpg" alt="Kern Strain: the day's strain, active and total calories, steps" width="660" height="1434"></div>
+        <div class="phone reveal" style="transition-delay:.24s"><img src="shots/progress.jpg" alt="Kern Progress: sleep, charge, heart rate and HRV over 30 days" width="660" height="1434"></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <span class="tag">Sent where you choose</span>
-    <h3>Your own server, your own AI provider</h3>
-    <p>If you set up a dashboard server, Kern sends your data to that server, which you run; Kern's developer never
-    sees it. If you turn on the AI coach with your own key, your question and the figures it needs go to the
-    provider you picked (for example OpenAI, Anthropic or Google), under that provider's privacy terms.</p>
-  </div>
+  <section id="features" class="wrap band">
+    <div class="panel reveal" style="--tint:rgba(140,136,255,.18);--k:var(--sleep)">
+      <div class="p-text">
+        <h2>It knows when you slept</h2>
+        <p class="intro">No buttons, no bedtime mode. Kern finds your night on its own from <b>how still you are, how your heart settles and when you pick up your phone</b>.</p>
+        <ul class="checks">
+          <li><b>Lying awake isn't sleep:</b> a film in bed or scrolling before you nod off doesn't count.</li>
+          <li><b>Mornings done right:</b> walking around or using your phone ends the night, and an alarm you slept through doesn't.</li>
+          <li><b>Stages every night:</b> deep, REM, light and awake, with every wake-up where it happened.</li>
+          <li><b>Sleep need and a smart alarm:</b> when to be in bed tonight, and a buzz on your wrist in a light moment.</li>
+        </ul>
+      </div>
+      <div class="p-fig"><div class="phone single"><img src="shots/sleep.jpg" alt="Kern Sleep page with a scored night (demo data)" width="660" height="1434" loading="lazy"></div></div>
+    </div>
 
-  <div class="card">
-    <span class="tag">Sent to a service, nothing personal</span>
-    <h3>Weather and downloads</h3>
-    <p>For the weather on Home and on outdoor workouts, Kern sends your location rounded to about a kilometre to
-    <a href="https://open-meteo.com/en/terms">Open-Meteo</a>; you can turn the weather off in Settings › Home screen.
-    The coach's optional search model and the exercise pictures are downloaded from public file hosts
-    (Hugging Face and GitHub); nothing about you is sent with the download.</p>
-  </div>
+    <div class="panel flip reveal" style="--tint:rgba(52,211,153,.16);--k:var(--charge);--gx:15%">
+      <div class="p-text">
+        <h2>Know how much you have in you today</h2>
+        <p class="intro"><b>Charge</b> reads your night (heart rate variability, resting heart rate, breathing and sleep) against your own normal, and tells you in one sentence why it is where it is.</p>
+        <ul class="checks">
+          <li><b>Strain</b> builds through the day from your heart rate, workouts and steps.</li>
+          <li><b>Stress and energy</b> hour by hour, measured against your own calm daytime pulse.</li>
+          <li><b>Move, Exercise and Stand</b> rings, if you liked those on a watch.</li>
+          <li><b>Calories</b> burned at rest and moving, all day.</li>
+        </ul>
+      </div>
+      <div class="p-fig">
+        <div class="phone single"><img src="shots/health.jpg" alt="Kern Charge page: the score and what shaped it (demo data)" width="660" height="1434" loading="lazy"></div>
+      </div>
+    </div>
 
-  <h2>Where it is kept, and for how long</h2>
-  <p>Reports and shares are stored on a server in the European Union run by Kern's developer, and are not sold,
-  shared with anyone else, or used for advertising.</p>
-  <ul>
-    <li>Reports: deleted 90 days after they are dealt with.</li>
-    <li>Shared sleep nights and workouts: kept for at most a year, or until you delete them from the app.</li>
-  </ul>
+    <div class="panel reveal" style="--tint:rgba(255,157,60,.16);--k:var(--effort)">
+      <div class="p-text">
+        <h2>Training, set by set</h2>
+        <p class="intro">Log lifts with <b>last time's numbers</b> right there and your heart rate beside every set. Runs and rides get GPS, splits and zones.</p>
+        <ul class="checks">
+          <li><b>Strength logger:</b> routines, a rest timer, and the muscles you've worked this week on a body map.</li>
+          <li><b>Workouts with GPS:</b> route, pace, splits, heart rate zones and the weather at the start.</li>
+          <li><b>Found workouts:</b> Kern spots a run you forgot to start and asks if you want to keep it.</li>
+          <li><b>Breathing:</b> paced breathing with the strap buzzing the rhythm.</li>
+        </ul>
+      </div>
+      <div class="p-fig">
+        <div class="phone single"><img src="shots/strain.jpg" alt="Kern Strain page: strain through the day (demo data)" width="660" height="1434" loading="lazy"></div>
+      </div>
+    </div>
 
-  <h2>Your choices and rights</h2>
-  <p>You can stop sharing at any time in the app, and delete what you shared from the same page. To ask what is held
-  about you, or to have a report deleted, write to <a href="mailto:kernstrap@pm.me">kernstrap@pm.me</a> and give the
-  report number Kern showed you (for example K-4F2A). Deleting Kern from your phone deletes everything it kept
-  there.</p>
+    <div class="panel flip reveal" style="--tint:rgba(122,167,255,.18);--k:var(--accent);--gx:15%">
+      <div class="p-text">
+        <h2>Learn what changes your nights</h2>
+        <p class="intro">Tag a late coffee, a drink or a stressful day, and <b>Noticed</b> shows what it really does to your sleep and Charge, worked out from your own nights.</p>
+        <ul class="checks">
+          <li><b>Patterns from your tags:</b> "Caffeine after 2 pm comes with 16 less Charge the next morning."</li>
+          <li><b>Illness watch:</b> a heads-up when heart rate, breathing and temperature drift up together.</li>
+          <li><b>One history:</b> everything Kern spotted, from a rough night to a low battery, kept for 90 days.</li>
+          <li><b>Coach, if you want it:</b> ask about your own data with your own AI key. Off unless you turn it on.</li>
+        </ul>
+      </div>
+      <div class="p-fig"><div class="phone single"><img src="shots/noticed.jpg" alt="Kern Noticed page with patterns from tags (demo data)" width="660" height="1434" loading="lazy"></div></div>
+    </div>
 
-  <h2>Children</h2>
-  <p>Kern is not meant for children under 16.</p>
+    <div class="panel reveal" style="--tint:rgba(92,207,255,.14);--k:var(--vitals)">
+      <div class="p-text">
+        <h2>Your data stays yours</h2>
+        <p class="intro">Kern has <b>no account and needs no server</b>. Your strap talks to your iPhone, and everything is stored and worked out there.</p>
+        <ul class="checks">
+          <li><b>Works offline:</b> pairing, syncing and every score.</li>
+          <li><b>Backups you control:</b> encrypted, to a folder or a server you pick.</li>
+          <li><b>Apple Health:</b> read what other devices recorded and write back what Kern works out, only if you allow it.</li>
+          <li><b>Sharing is opt-in:</b> reports and shared nights only leave when you send them. <a href="privacy/">Read the privacy page</a>.</li>
+        </ul>
+      </div>
+      <div class="p-fig">
+        <div class="card">
+          <h4>Where your data is</h4>
+          <div class="list-row"><span>Strap history</span><b>On your iPhone</b></div>
+          <div class="list-row"><span>Scores and nights</span><b>On your iPhone</b></div>
+          <div class="list-row"><span>Backups</span><b>Where you choose</b></div>
+          <div class="list-row"><span>Account</span><b>None</b></div>
+          <div class="list-row"><span>Tracking</span><b>None</b></div>
+          <p class="made-up">How Kern is set up out of the box.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Changes</h2>
-  <p>If this page changes, the date at the top changes with it, and a change to what leaves your phone will be
-  named in the app's What's new.</p>
+  <section class="wrap band" aria-labelledby="all-h">
+    <div class="sec-head reveal"><h2 id="all-h">Everything else in the box</h2><p>All worked out on your phone from what your strap measures.</p></div>
+    <div class="grid">
+      <div class="feat reveal"><div class="dot" style="background:#25234a;color:var(--sleep)"></div><h3>Naps</h3><p>Found on their own and counted toward your sleep need.</p></div>
+      <div class="feat reveal"><div class="dot" style="background:#13372c;color:var(--charge)"></div><h3>Your own normal</h3><p>Every reading is judged against your last weeks, not a chart for everyone.</p></div>
+      <div class="feat reveal"><div class="dot" style="background:#3a2a14;color:var(--effort)"></div><h3>Weekly load</h3><p>How this week compares with your usual, so you know when to push or back off.</p></div>
+      <div class="feat reveal"><div class="dot" style="background:#3a1620;color:var(--heart)"></div><h3>Heart all day</h3><p>Live heart rate, zones and the whole day's curve, synced in the background.</p></div>
+      <div class="feat reveal"><div class="dot" style="background:#123241;color:var(--vitals)"></div><h3>Widgets</h3><p>Charge, sleep and strap battery on your Home and Lock Screen.</p></div>
+      <div class="feat reveal"><div class="dot" style="background:#1c2a44;color:var(--accent)"></div><h3>Strap battery</h3><p>How long it will last, and a nudge before it runs out on a night.</p></div>
+      <div class="feat reveal"><div class="dot" style="background:#25234a;color:var(--sleep)"></div><h3>Bedtime reminder</h3><p>A wind-down nudge timed from tonight's sleep need.</p></div>
+      <div class="feat reveal"><div class="dot" style="background:#13372c;color:var(--charge)"></div><h3>Food and calories</h3><p>Log meals if you want to, against what you actually burned.</p></div>
+      <div class="feat reveal"><div class="dot" style="background:#3a2a14;color:var(--effort)"></div><h3>Exercise library</h3><p>Hundreds of exercises, with the muscles each one works.</p></div>
+    </div>
+  </section>
 
-  <footer>Kern · free, no account, no tracking · <a href="mailto:kernstrap@pm.me">kernstrap@pm.me</a></footer>
+  <section id="get" class="wrap band" aria-labelledby="get-h">
+    <div class="sec-head reveal"><h2 id="get-h">Up and running tonight</h2><p>Kern is in a TestFlight beta. Ask to join and you'll get an invite by email.</p></div>
+    <div class="steps">
+      <div class="step reveal"><h3>Ask to join</h3><p>Leave your email below. The invite comes from Apple's TestFlight.</p></div>
+      <div class="step reveal"><h3>Install Kern</h3><p>Open the invite on your iPhone (iOS 17 or later) and tap Install.</p></div>
+      <div class="step reveal"><h3>Pair your strap</h3><p>4.0, 5.0 or MG, the same app pairs any of them over Bluetooth. Its stored history syncs in.</p></div>
+      <div class="step reveal"><h3>Wear it to bed</h3><p>Kern finds the night on its own. In the morning, Home has your first Charge.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap band" aria-labelledby="faq-h">
+    <div class="sec-head reveal"><h2 id="faq-h">Questions</h2></div>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><p>Yes. No price, no subscription, nothing to pay for later.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. There is nothing to sign up for. Kern talks to your strap directly and keeps everything on your iPhone.</p></details>
+      <details><summary>Which straps work?</summary><p>4.0 straps, and 5.0 or MG straps. What Kern can show depends on what your strap records; setup tells you what yours gives.</p></details>
+      <details><summary>Does it work without internet?</summary><p>Yes. Pairing, syncing and every score work offline. Only weather, the optional coach and anything you choose to share use the network.</p></details>
+      <details><summary>What leaves my phone?</summary><p>Nothing unless you send a report, share a night or a workout, turn on the coach, or set up your own backup server. The <a href="privacy/">privacy page</a> lists exactly what each one sends.</p></details>
+      <details><summary>Is it a medical device?</summary><p>No. Kern is for personal insight. It doesn't diagnose or treat anything, and its readings are estimates.</p></details>
+      <details><summary>Is it made by the strap's maker?</summary><p>No. Kern is independent and not affiliated with or endorsed by any strap maker.</p></details>
+      <details><summary>Android?</summary><p>Not for now. Kern is iPhone only.</p></details>
+    </div>
+  </section>
+
+  <section id="join" class="wrap" aria-labelledby="join-h">
+    <div class="cta reveal">
+      <h2 id="join-h">Wear it tonight</h2>
+      <p>Leave your email and you'll get a TestFlight invite. One app for 4.0, 5.0 and MG.</p>
+      <form class="join" id="join-form" action="mailto:kernstrap@pm.me" method="get">
+        <div class="join-row"><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Email for the invite"><button class="btn btn-primary" type="submit">Ask to join</button></div>
+        <p class="fine">Opens your mail app with the request filled in. Nothing is stored on this site.</p>
+      </form>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><i aria-hidden="true"></i>Kern</a>
+      <p class="small">Built on the open-source NOOP project. Independent, not affiliated with any strap maker, and not a medical device. Screenshots on this page use demo data.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a><a href="#faq">FAQ</a><a href="privacy/">Privacy</a><a href="https://github.com/kernstrap/kern-app">Source code</a><a href="mailto:kernstrap@pm.me">kernstrap@pm.me</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.body.classList.remove('no-js');
+requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.big-ring circle.val').forEach(c => c.style.strokeDashoffset = 534 * (1 - c.dataset.p))));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.getElementById('join-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const body = `Hi,\n\nI'd like to join the Kern beta.\n\nTestFlight invite to: ${email || '(this address)'}\n`;
+  location.href = `mailto:kernstrap@pm.me?subject=${encodeURIComponent('Kern beta')}&body=${encodeURIComponent(body)}`;
+});
+</script>
 </body>
 </html>

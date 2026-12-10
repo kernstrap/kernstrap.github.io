@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kern · Privacy</title>
+<meta name="description" content="What Kern keeps on your iPhone, and the few things that leave it only when you choose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+  :root { --bg:#0e0f12; --surface:#17191e; --text:#eef0f3; --body:#c3c7cf; --dim:#8a909b; --line:#262a31; --accent:#7aa7ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--body); font:16px/1.6 Geist, -apple-system, system-ui, sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:48px 16px 80px; }
+  .back { display:inline-block; font-size:14px; font-weight:600; margin-bottom:24px; }
+  h1 { color:var(--text); font-weight:600; font-size:34px; line-height:1.15; margin:0 0 6px; }
+  h2 { color:var(--text); font-weight:600; font-size:20px; margin:40px 0 10px; }
+  h3 { color:var(--text); font-weight:500; font-size:16px; margin:0 0 4px; }
+  .sub { color:var(--dim); margin:0 0 28px; }
+  .lead { font-size:18px; color:var(--text); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin:12px 0; }
+  .card p { margin:4px 0 0; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:3px 0; }
+  a { color:var(--accent); }
+  .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--dim); text-transform:uppercase; margin-bottom:6px; }
+  footer { margin-top:48px; color:var(--dim); font-size:14px; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">&larr; Back to Kern</a>
+  <h1>Kern privacy</h1>
+  <p class="sub">Last updated: December 2026</p>
+
+  <p class="lead">Kern keeps your data on your iPhone. There is no account, no advertising, no tracking and no
+  analytics. A few things can leave your phone, and each one only when you choose it.</p>
+
+  <p>Kern is a free app for wearable straps, built on the open-source NOOP project. It is made by an independent
+  developer and is not affiliated with any strap maker. Kern is not a medical device.</p>
+
+  <h2>What stays on your iPhone</h2>
+  <p>Everything Kern reads from your strap (heart rate, beat-to-beat timing, movement, temperature, steps, battery),
+  everything it works out from that (sleep, recovery, strain, stress), your journal, workouts, photos, goals and
+  settings. Kern stores them in its own database on your phone. Apple Health data Kern reads or writes stays
+  between Kern and Apple Health on your phone.</p>
+  <p>Your phone's own backups (iCloud or a computer) can include Kern's database, under Apple's terms. Kern's own
+  backup files go only to a folder you pick.</p>
+
+  <h2>What can leave your iPhone, and only if you choose</h2>
+
+  <div class="card">
+    <span class="tag">Sent to Kern's developer</span>
+    <h3>Send a report</h3>
+    <p>When you send a report from Settings › Help, it carries your note and, depending on the switches you leave on:
+    the app, iPhone and strap model; the strap log for the period you pick (connection and sync lines, with heart
+    figures removed); freezes and crashes iOS recorded about Kern; last night's sleep times and stages; and an email
+    address if you give one. You see all of it before it is sent. Without an email the report is anonymous.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Sent to Kern's developer</span>
+    <h3>Share sleep answers</h3>
+    <p>Off unless you switch it on and agree on the screen that explains it. For each morning you answer, Kern sends
+    the times it guessed and the times you gave, heart rate and movement once a minute for an hour either side of
+    the night, the stages it worked out, when the phone was unlocked in the night, and any tags. Each night is
+    sent under a random number, not your name. It is used only to make Kern's sleep times better for everyone.
+    "Delete what I sent" removes all of it.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Sent to Kern's developer</span>
+    <h3>Share a strength workout</h3>
+    <p>Only when you press share on a workout: the strap's wrist motion during it and the sets you ticked, under a
+    random number, to teach Kern to count repetitions. You can delete what you sent.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Sent where you choose</span>
+    <h3>Your own server, your own AI provider</h3>
+    <p>If you set up a dashboard server, Kern sends your data to that server, which you run; Kern's developer never
+    sees it. If you turn on the AI coach with your own key, your question and the figures it needs go to the
+    provider you picked (for example OpenAI, Anthropic or Google), under that provider's privacy terms.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Sent where you choose</span>
+    <h3>Weather on Home</h3>
+    <p>If you turn it on, Kern sends your place, rounded to about a kilometre, to Open-Meteo once
+    a day to get the local weather. Nothing else is sent with it, and you can turn it off in Settings.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Sent to a service, nothing personal</span>
+    <h3>Weather and downloads</h3>
+    <p>For the weather on Home and on outdoor workouts, Kern sends your location rounded to about a kilometre to
+    <a href="https://open-meteo.com/en/terms">Open-Meteo</a>; you can turn the weather off in Settings › Home screen.
+    The coach's optional search model and the exercise pictures are downloaded from public file hosts
+    (Hugging Face and GitHub); nothing about you is sent with the download.</p>
+  </div>
+
+  <h2>Where it is kept, and for how long</h2>
+  <p>Reports and shares are stored on a server in the European Union run by Kern's developer, and are not sold,
+  shared with anyone else, or used for advertising.</p>
+  <ul>
+    <li>Reports: deleted 90 days after they are dealt with.</li>
+    <li>Shared sleep nights and workouts: kept for at most a year, or until you delete them from the app.</li>
+  </ul>
+
+  <h2>Your choices and rights</h2>
+  <p>You can stop sharing at any time in the app, and delete what you shared from the same page. To ask what is held
+  about you, or to have a report deleted, write to <a href="mailto:kernstrap@pm.me">kernstrap@pm.me</a> and give the
+  report number Kern showed you (for example K-4F2A). Deleting Kern from your phone deletes everything it kept
+  there.</p>
+
+  <h2>Children</h2>
+  <p>Kern is not meant for children under 16.</p>
+
+  <h2>Changes</h2>
+  <p>If this page changes, the date at the top changes with it, and a change to what leaves your phone will be
+  named in the app's What's new.</p>
+
+  <footer>Kern · <a href="../">home</a> · free, no account, no tracking · <a href="mailto:kernstrap@pm.me">kernstrap@pm.me</a></footer>
+</main>
+</body>
+</html>
