@@ -165,6 +165,8 @@ section { scroll-margin-top: 70px; }
 .join input { flex: 1; min-width: 0; min-height: 52px; border-radius: 999px; border: 2px solid var(--track); background: var(--ground); color: var(--ink); padding: 0 20px; font: 500 16px Geist, system-ui; }
 .join input:focus { outline: none; border-color: var(--accent); }
 .join .fine { font-size: 13px; color: var(--dim); }
+.cta .ctas { display: flex; justify-content: center; margin-top: 24px; }
+.cta .fine { font-size: 13px; color: var(--dim); max-width: 560px; margin: 18px auto 0; }
 footer { margin-top: 90px; border-top: 1px solid #1a1d23; padding: 40px 0 48px; color: var(--dim); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -220,7 +222,7 @@ footer .small { margin-top: 10px; max-width: 46em; }
       <a href="#get">Get it</a>
       <a href="#faq">FAQ</a>
       <a href="privacy/">Privacy</a>
-      <a class="btn btn-primary btn-sm" href="#join">Join the beta</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/kernstrap/kern-app/releases/latest">Download</a>
     </nav>
   </div>
 </header>
@@ -233,7 +235,7 @@ footer .small { margin-top: 10px; max-width: 46em; }
           <h1>Your strap.<br>Your numbers.<br><span>On your phone.</span></h1>
           <p class="lede">Kern reads your 4.0, 5.0 or MG strap over Bluetooth and works everything out on your iPhone: how well you slept, how charged you are, how hard the day was and how your training is going.</p>
           <div class="ctas">
-            <a class="btn btn-primary" href="#join">Join the beta</a>
+            <a class="btn btn-primary" href="https://github.com/kernstrap/kern-app/releases/latest">Download for iPhone</a>
             <a class="btn btn-ghost" href="#features">See what it does</a>
           </div>
           <ul class="ticks"><li>Free</li><li>No account</li><li>No subscription</li><li>Nothing uploaded</li></ul>
@@ -356,10 +358,10 @@ footer .small { margin-top: 10px; max-width: 46em; }
   </section>
 
   <section id="get" class="wrap band" aria-labelledby="get-h">
-    <div class="sec-head reveal"><h2 id="get-h">Up and running tonight</h2><p>Kern is in a TestFlight beta. Ask to join and you'll get an invite by email.</p></div>
+    <div class="sec-head reveal"><h2 id="get-h">Up and running tonight</h2><p>Kern is installed from its GitHub release for now. A TestFlight beta is on the way and will be listed here when it opens.</p></div>
     <div class="steps">
-      <div class="step reveal"><h3>Ask to join</h3><p>Leave your email below. The invite comes from Apple's TestFlight.</p></div>
-      <div class="step reveal"><h3>Install Kern</h3><p>Open the invite on your iPhone (iOS 17 or later) and tap Install.</p></div>
+      <div class="step reveal"><h3>Download it</h3><p>Get <b>Kern-&lt;version&gt;.ipa</b> from the <a href="https://github.com/kernstrap/kern-app/releases/latest">latest release on GitHub</a>.</p></div>
+      <div class="step reveal"><h3>Install Kern</h3><p>Install it with AltStore, SideStore or Sideloadly and your own Apple ID, on iOS 17 or later.</p></div>
       <div class="step reveal"><h3>Pair your strap</h3><p>4.0, 5.0 or MG, the same app pairs any of them over Bluetooth. Its stored history syncs in.</p></div>
       <div class="step reveal"><h3>Wear it to bed</h3><p>Kern finds the night on its own. In the morning, Home has your first Charge.</p></div>
     </div>
@@ -382,11 +384,9 @@ footer .small { margin-top: 10px; max-width: 46em; }
   <section id="join" class="wrap" aria-labelledby="join-h">
     <div class="cta reveal">
       <h2 id="join-h">Wear it tonight</h2>
-      <p>Leave your email and you'll get a TestFlight invite. One app for 4.0, 5.0 and MG.</p>
-      <form class="join" id="join-form" action="mailto:kernstrap@pm.me" method="get">
-        <div class="join-row"><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Email for the invite"><button class="btn btn-primary" type="submit">Ask to join</button></div>
-        <p class="fine">Opens your mail app with the request filled in. Nothing is stored on this site.</p>
-      </form>
+      <p>One app for 4.0, 5.0 and MG. Free, from its GitHub release.</p>
+      <div class="ctas"><a class="btn btn-primary" href="https://github.com/kernstrap/kern-app/releases/latest">Download for iPhone</a></div>
+      <p class="fine">The release page has two files: <b>Kern-&lt;version&gt;.ipa</b> for AltStore, SideStore and Sideloadly, and a <b>-full</b> one with the widgets and the Apple Watch app, which needs a paid developer account to sign. With a free Apple ID the install has to be refreshed every 7 days. TestFlight will be added here when it opens.</p>
     </div>
   </section>
 </main>
@@ -410,12 +410,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAl
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-document.getElementById('join-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const email = document.getElementById('email').value.trim();
-  const body = `Hi,\n\nI'd like to join the Kern beta.\n\nTestFlight invite to: ${email || '(this address)'}\n`;
-  location.href = `mailto:kernstrap@pm.me?subject=${encodeURIComponent('Kern beta')}&body=${encodeURIComponent(body)}`;
-});
 </script>
 </body>
 </html>
